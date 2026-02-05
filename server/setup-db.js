@@ -40,7 +40,7 @@ async function setupDatabase() {
                 await connection.query(statement);
             } catch (e) {
                 // Ignore warnings or duplicate key errors
-                if (!e.message.includes('ER_DUP_ENTRY')) {
+                if (!e.message || !e.message.includes || !e.message.includes('ER_DUP_ENTRY')) {
                     console.log('Query:', statement.substring(0, 50) + '...');
                 }
             }
@@ -54,11 +54,32 @@ async function setupDatabase() {
         console.log('   Role: Kepala Desa');
         
     } catch (error) {
-        console.error('❌ Error:', error.message);
+        // Print full error object and stack for easier debugging
+        console.error('❌ Error object:', error);
+        try {
+            if (error && error.stack) console.error('Stack trace:\n', error.stack);
+        } catch (e) {
+            console.error('Failed to print stack:', e);
+        }
+        // Also print JSON representation if possible
+        try {
+            const serialized = JSON.stringify(error, Object.getOwnPropertyNames(error));
+            console.error('❌ Error (serialized):', serialized);
+        } catch (e) {
+            // ignore
+        }
         process.exit(1);
     } finally {
-        if (connection) connection.release();
-        await pool.end();
+        try {
+            if (connection && connection.release) await connection.release();
+        } catch (e) {
+            console.error('Error releasing connection:', e);
+        }
+        try {
+            await pool.end();
+        } catch (e) {
+            console.error('Error closing pool:', e);
+        }
     }
 }
 
