@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Desa Makmur</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f9f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* Header */
+        .header {
+            background: #2e7d32;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .logo {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .site-title {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+        
+        .site-subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        /* User Info */
+        .user-info {
+            background: white;
+            padding: 15px;
+            margin: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .username {
+            font-weight: bold;
+            font-size: 16px;
+            color: #2e7d32;
+            margin-bottom: 5px;
+        }
+        
+        .user-role {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        .logout-btn {
+            background: #2e7d32;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+        
+        .logout-btn:hover {
+            background: #1a5f23;
+        }
+        
+        /* Welcome Section */
+        .welcome-section {
+            background: white;
+            padding: 25px;
+            margin: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-left: 4px solid #2e7d32;
+        }
+        
+        .welcome-section h2 {
+            color: #1a5f23;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+        
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .stat-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+            color: #2e7d32;
+        }
+        
+        .stat-number {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2e7d32;
+            margin: 10px 0;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        /* APBDes Section */
+        .apbdes-section {
+            background: white;
+            padding: 25px;
+            margin: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .apbdes-amount {
+            font-size: 32px;
+            font-weight: bold;
+            color: #2e7d32;
+            margin: 15px 0;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 14px;
+            border-top: 1px solid #ddd;
+            margin-top: 30px;
+            background: white;
+        }
+        
+        /* Loading */
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo"><img src="/assets/logo.png" alt="Logo" style="height: 85px;"></div>
+        <div>
+            <div class="site-title">Digital Desa Makmur</div>
+            <div class="site-subtitle">Dashboard Administrasi Desa</div>
+        </div>
+    </header>
+
+    <!-- User Info -->
+    <div class="user-info">
+        <div class="username" id="usernameDisplay">Loading...</div>
+        <div class="user-role" id="roleDisplay"></div>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+
+    <!-- Welcome Section -->
+    <section class="welcome-section">
+        <h2 id="welcomeTitle">Memuat data...</h2>
+        <p id="welcomeMessage">Sistem Digital Desa Makmur siap membantu administrasi desa Anda.</p>
+    </section>
+
+    <!-- Stats Grid -->
+    <div class="stats-grid">
+        <div class="stat-card" id="wargaCard">
+            <div class="stat-icon">👥</div>
+            <div class="stat-number">0</div>
+            <div class="stat-label">Total Penduduk</div>
+        </div>
+        
+        <div class="stat-card" id="suratCard">
+            <div class="stat-icon">📝</div>
+            <div class="stat-number">0</div>
+            <div class="stat-label">Surat Bulan Ini</div>
+        </div>
+    </div>
+
+    <!-- APBDes Section -->
+    <div class="apbdes-section">
+        <div class="stat-icon">💰</div>
+        <div class="apbdes-amount" id="apbdesAmount">Rp 0</div>
+        <div class="stat-label">APBDes 2024</div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 Digital Desa Makmur - Dashboard Administrasi</p>
+        <p id="footerInfo">Loading...</p>
+    </footer>
+
+    <script src="/js/api-config.js"></script>
+    <script>
+        const API_URL = window.API_URL || window.API_BASE || '/api';
+        
+        // Check authentication
+        async function checkAuth() {
+            try {
+                // Check session with Node.js API
+                const response = await fetch(`${API_URL}/auth/me`, {
+                    credentials: 'include'
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.success) {
+                        // Save user to localStorage as backup
+                        localStorage.setItem('user', JSON.stringify(data.user));
+                        return data.user;
+                    }
+                } else if (response.status === 401) {
+                    // Not authenticated
+                    localStorage.removeItem('user');
+                    window.location.href = 'login.html';
+                    return null;
+                }
+                
+                // Fallback to localStorage if API fails
+                const userData = localStorage.getItem('user');
+                if (userData) {
+                    return JSON.parse(userData);
+                } else {
+                    window.location.href = 'login.html';
+                    return null;
+                }
+                
+            } catch (error) {
+                console.log('API check error:', error);
+                // Fallback to localStorage
+                const userData = localStorage.getItem('user');
+                if (userData) {
+                    return JSON.parse(userData);
+                } else {
+                    window.location.href = 'login.html';
+                    return null;
+                }
+            }
+        }
+        
+        // Load dashboard data
+        async function loadDashboardData() {
+            try {
+                // Load stats from Node.js API
+                const response = await fetch(`${API_URL}/dashboard/stats`, {
+                    credentials: 'include'
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.success || data.totalWarga || data.totalWarga === 0) {
+                        updateStats(data);
+                    } else {
+                        useDemoStats();
+                    }
+                } else {
+                    useDemoStats();
+                }
+                
+            } catch (error) {
+                console.log('Error loading stats:', error);
+                useDemoStats();
+            }
+        }
+        
+        // Update stats display
+        function updateStats(stats) {
+            document.getElementById('wargaCard').querySelector('.stat-number').textContent = 
+                stats.totalWarga || stats.total_warga || '2,847';
+            
+            document.getElementById('suratCard').querySelector('.stat-number').textContent = 
+                stats.suratPending || stats.surat_pending || '156';
+            
+            document.getElementById('apbdesAmount').textContent = 
+                stats.apbdes || 'Rp 245M';
+        }
+        
+        // Use demo stats
+        function useDemoStats() {
+            document.getElementById('wargaCard').querySelector('.stat-number').textContent = '2,847';
+            document.getElementById('suratCard').querySelector('.stat-number').textContent = '156';
+            document.getElementById('apbdesAmount').textContent = 'Rp 245M';
+        }
+        
+        // Update user info
+        function updateUserInfo(user) {
+            document.getElementById('usernameDisplay').textContent = user.username || 'kepala';
+            document.getElementById('roleDisplay').textContent = user.role === 'kepala_desa' ? 'Kepala Desa' : user.role || 'Kepala Desa';
+            
+            document.getElementById('welcomeTitle').textContent = `Selamat Datang, ${user.nama || user.username}!`;
+            document.getElementById('welcomeMessage').innerHTML = 
+                `Anda telah berhasil login sebagai <strong>${user.role === 'kepala_desa' ? 'Kepala Desa' : user.role}</strong>. ` +
+                `Sistem Digital Desa Makmur siap membantu administrasi desa Anda.`;
+            
+            // Update footer
+            const now = new Date();
+            const dateString = now.toLocaleDateString('id-ID', {
+                day: 'numeric',
+                month: 'numeric',
+                year: 'numeric'
+            });
+            
+            document.getElementById('footerInfo').innerHTML = 
+                `Login sebagai: ${user.username} | ${dateString}`;
+        }
+        
+        // Logout function
+        async function logout() {
+            if (confirm('Apakah Anda yakin ingin logout?')) {
+                try {
+                    // Call logout API
+                    await fetch(`${API_URL}/auth/logout`, {
+                        method: 'POST',
+                        credentials: 'include'
+                    });
+                } catch (error) {
+                    console.log('Logout API error:', error);
+                }
+                
+                // Clear localStorage
+                localStorage.removeItem('user');
+                window.location.href = 'login.html';
+            }
+        }
+        
+        // Initialize dashboard
+        async function initDashboard() {
+            const user = await checkAuth();
+            if (user) {
+                updateUserInfo(user);
+                await loadDashboardData();
+            }
+        }
+        
+        // Auto update time
+        setInterval(() => {
+            const now = new Date();
+            const dateString = now.toLocaleDateString('id-ID', {
+                day: 'numeric',
+                month: 'numeric',
+                year: 'numeric'
+            });
+            
+            const userData = JSON.parse(localStorage.getItem('user') || '{}');
+            if (userData.username) {
+                document.getElementById('footerInfo').innerHTML = 
+                    `Login sebagai: ${userData.username} | ${dateString}`;
+            }
+        }, 60000);
+        
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', initDashboard);
+    </script>
+</body>
+</html>

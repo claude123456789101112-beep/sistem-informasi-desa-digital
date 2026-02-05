@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Desa - Sistem Informasi Desa</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f4f8;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* ===== NAVBAR ===== */
+        .navbar {
+            background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navbar h1 {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin: 0;
+            font-size: 24px;
+        }
+        
+        .navbar img {
+            height: 50px;
+        }
+        
+        .navbar-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: opacity 0.3s, text-shadow 0.3s;
+        }
+        
+        .navbar a:hover {
+            opacity: 0.8;
+            text-shadow: 0 0 10px rgba(255,255,255,0.3);
+        }
+        
+        /* ===== HERO SECTION ===== */
+        .hero {
+            background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+            color: white;
+            padding: 6rem 2rem 5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 5px solid #f4b860;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255,255,255,0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255,255,255,0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 60"><path d="M0,30 Q150,0 300,30 T600,30 T900,30 T1200,30 L1200,60 L0,60 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: 100% 100%;
+            background-repeat: repeat-x;
+            animation: wave 8s linear infinite;
+        }
+        
+        @keyframes wave {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(255,255,255,0.3);
+            backdrop-filter: blur(10px);
+        }
+        
+        .hero h1 {
+            font-size: 52px;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            letter-spacing: -1px;
+        }
+        
+        .hero .divider {
+            width: 80px;
+            height: 4px;
+            background: #f4b860;
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+        
+        .hero p {
+            font-size: 18px;
+            opacity: 0.95;
+            margin-bottom: 0;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+        
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+        
+        /* ===== SECTION ===== */
+        .section {
+            margin-bottom: 3rem;
+        }
+        
+        .section-title {
+            font-size: 28px;
+            color: #2e7d32;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid #2e7d32;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* ===== STATS GRID ===== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(46, 125, 50, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 3px solid #2e7d32;
+        }
+        
+        .stat-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(46, 125, 50, 0.15);
+        }
+        
+        .stat-number {
+            font-size: 36px;
+            font-weight: 700;
+            color: #2e7d32;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        /* ===== INFO CARDS ===== */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .info-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-left: 4px solid #2e7d32;
+        }
+        
+        .info-card h3 {
+            color: #2e7d32;
+            margin-bottom: 1rem;
+            font-size: 18px;
+        }
+        
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+        
+        .info-item strong {
+            color: #2e7d32;
+            font-weight: 600;
+        }
+        
+        .info-item:last-child {
+            border-bottom: none;
+        }
+        
+        /* ===== FEATURE CARDS ===== */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(46, 125, 50, 0.15);
+            border-color: #2e7d32;
+        }
+        
+        .feature-card h4 {
+            color: #2e7d32;
+            margin-bottom: 0.75rem;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .feature-card p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        /* ===== GALLERY ===== */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .gallery-item {
+            height: 200px;
+            background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+        
+        /* ===== LOCATION INFO ===== */
+        .location-box {
+            background: #e8f5e9;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            border-left: 4px solid #2e7d32;
+        }
+        
+        .location-box h3 {
+            color: #2e7d32;
+            margin-bottom: 1rem;
+            font-size: 18px;
+        }
+        
+        .location-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .location-box li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: #666;
+        }
+        
+        .location-box li::before {
+            content: '📍';
+            position: absolute;
+            left: 0;
+        }
+        
+        /* ===== CALL TO ACTION ===== */
+        .cta-section {
+            background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+            color: white;
+            padding: 2.5rem;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(46, 125, 50, 0.2);
+        }
+        
+        .cta-section h2 {
+            margin-bottom: 1rem;
+            font-size: 24px;
+        }
+        
+        .cta-section p {
+            margin-bottom: 1.5rem;
+            opacity: 0.95;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 2px solid white;
+        }
+        
+        .btn-primary {
+            background: white;
+            color: #2e7d32;
+        }
+        
+        .btn-primary:hover {
+            background: #f5f5f5;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-2px);
+        }
+        
+        /* ===== FOOTER ===== */
+        footer {
+            background: #1b5e20;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            font-size: 14px;
+        }
+        
+        footer p {
+            margin: 0.5rem 0;
+        }
+        
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 4rem 1.5rem 3.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+                letter-spacing: 0;
+            }
+            
+            .hero p {
+                font-size: 16px;
+            }
+            
+            .hero-badge {
+                font-size: 12px;
+                padding: 0.4rem 0.8rem;
+            }
+            
+            .hero .divider {
+                width: 60px;
+                height: 3px;
+            }
+            
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+            
+            .navbar-links {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .container {
+                padding: 1.5rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            .section-title {
+                font-size: 22px;
+            }
+            
+            .stat-number {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <h1><img src="/assets/logo.png" alt="Logo"> Profil Desa</h1>
+        <div class="navbar-links">
+            <a href="/">🏠 Beranda</a>
+            <a href="/ajukan-surat">📝 Ajukan Surat</a>
+            <a href="/login">🔐 Login</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">🌿 Profil Desa</div>
+            <h1 id="namaDesa">Desa Makmur Digital</h1>
+            <div class="divider"></div>
+            <p>Desa yang maju dengan teknologi, sejahtera dengan gotong royong</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Statistik Dasar -->
+        <section class="section">
+            <h2 class="section-title">📊 Statistik Dasar Desa</h2>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-number" id="infoJumlahPenduduk">-</div>
+                    <div class="stat-label">Jiwa Penduduk</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="infoLuas">-</div>
+                    <div class="stat-label">Luas Wilayah</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">8</div>
+                    <div class="stat-label">Rukun Warga (RW)</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">25</div>
+                    <div class="stat-label">Rukun Tetangga (RT)</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Informasi Administratif -->
+        <section class="section">
+            <h2 class="section-title">📍 Informasi Administratif & Pemimpin</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>Data Geografis</h3>
+                    <div class="info-item">
+                        <strong>Nama Desa:</strong>
+                        <span id="infoNama">-</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Kecamatan:</strong>
+                        <span id="infoKecamatan">-</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Kabupaten:</strong>
+                        <span id="infoKabupaten">-</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Provinsi:</strong>
+                        <span id="infoProvinsi">-</span>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3>Pimpinan Desa</h3>
+                    <div class="info-item">
+                        <strong>Kepala Desa:</strong>
+                        <span id="infoKepalaDesa">-</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Sekretaris Desa:</strong>
+                        <span id="infoSekretaris">-</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Kontak Desa:</strong>
+                        <span id="infoKontak">-</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Email Desa:</strong>
+                        <span id="infoEmail">-</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Potensi Wisata -->
+        <section class="section">
+            <h2 class="section-title">🎯 Potensi Wisata</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>🏞️ Air Terjun Alam</h4>
+                    <p>Air terjun dengan ketinggian 15 meter, dikelilingi hutan tropis yang indah.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>🌾 Perkebunan Organik</h4>
+                    <p>Kebun sayur dan buah organik seluas 50 hektar dengan sistem pertanian berkelanjutan.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>🏠 Homestay Tradisional</h4>
+                    <p>Penginapan dengan arsitektur rumah adat Dayak yang autentik dan nyaman.</p>
+                </div>
+            </div>
+            <div style="background: #fff9e6; padding: 1.5rem; border-radius: 10px; margin-top: 1rem; border-left: 4px solid #ffc107;">
+                <strong>Semua Potensi:</strong>
+                <p id="potensiWisataAll" style="color: #666; margin-top: 0.5rem;">-</p>
+            </div>
+        </section>
+
+        <!-- Potensi UMKM -->
+        <section class="section">
+            <h2 class="section-title">💼 Potensi UMKM</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>🎨 Kerajinan Bambu</h4>
+                    <p>Produk kerajinan tangan dari bambu seperti tempat tisu, vas, dan peralatan rumah tangga yang bernilai tinggi.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>🍯 Madu Organik</h4>
+                    <p>Madu hutan asli dari lebah liar di hutan sekitar desa dengan kualitas premium dan manfaat kesehatan.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>🍜 Makanan Tradisional</h4>
+                    <p>Produksi dan pemasaran makanan khas Dayak seperti juhu singkah dan olahan tradisional lainnya.</p>
+                </div>
+            </div>
+            <div style="background: #e3f2fd; padding: 1.5rem; border-radius: 10px; margin-top: 1rem; border-left: 4px solid #2196f3;">
+                <strong>Semua UMKM di Desa:</strong>
+                <p id="potensiUMKMAll" style="color: #666; margin-top: 0.5rem;">-</p>
+            </div>
+        </section>
+
+        <!-- Fasilitas Desa -->
+        <section class="section">
+            <h2 class="section-title">🏛️ Fasilitas Desa</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>🏥 Puskesmas Desa</h4>
+                    <p>Layanan kesehatan 24 jam dengan dokter dan bidan desa, melayani kebutuhan medis warga.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>🏫 SD Negeri 01</h4>
+                    <p>Sekolah dasar dengan fasilitas lengkap, guru berkualitas, dan program pendidikan yang baik.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>⚽ Lapangan Olahraga</h4>
+                    <p>Lapangan serbaguna untuk sepak bola, voli, dan kegiatan olahraga masyarakat lainnya.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>📚 Perpustakaan Desa</h4>
+                    <p>Perpustakaan dengan koleksi buku lengkap dan akses internet gratis untuk umum.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>🚌 Pos Kesehatan</h4>
+                    <p>Pos kesehatan di setiap RW untuk memberikan layanan kesehatan yang dekat dengan warga.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>🏢 Kantor Desa</h4>
+                    <p>Kantor desa dengan ruang layanan publik yang nyaman dan tertib untuk administrasi desa.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery -->
+        <section class="section">
+            <h2 class="section-title">📸 Galeri Desa</h2>
+            <div class="gallery">
+                <div class="gallery-item" style="background: linear-gradient(135deg, #4caf50, #2e7d32);">
+                    🏢 Kantor Desa
+                </div>
+                <div class="gallery-item" style="background: linear-gradient(135deg, #2196f3, #1976d2);">
+                    🏞️ Wisata Alam
+                </div>
+                <div class="gallery-item" style="background: linear-gradient(135deg, #ff9800, #f57c00);">
+                    💼 UMKM Lokal
+                </div>
+                <div class="gallery-item" style="background: linear-gradient(135deg, #9c27b0, #7b1fa2);">
+                    🎉 Kegiatan Warga
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="cta-section">
+            <h2>Layanan Publik Digital</h2>
+            <p>Kami menyediakan layanan pengajuan surat secara online untuk memudahkan warga dalam mengurus berbagai keperluan administratif. Nikmati kemudahan, cepat, dan terpercaya.</p>
+            <div class="cta-buttons">
+                <a href="/ajukan-surat" class="btn btn-primary">Ajukan Surat Sekarang</a>
+                <a href="/login" class="btn btn-secondary">Login Ke Sistem</a>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Sistem Informasi Desa Digital - Desa Makmur. Hak Cipta Dilindungi.</p>
+        <p>Kecamatan Sejahtera, Kabupaten Palangka Raya, Kalimantan Tengah</p>
+        <p>📞 (0536) 123456 | 📧 info@desamakmur.id</p>
+    </footer>
+
+    <script>
+        async function loadProfilDesa() {
+            try {
+                const response = await fetch('/api/dashboard/profil-desa');
+                
+                if (!response.ok) {
+                    throw new Error(`Server error: ${response.status}`);
+                }
+                
+                const profil = await response.json();
+                
+                // Update hero
+                document.getElementById('namaDesa').textContent = profil.nama_desa || 'Desa Makmur Digital';
+                
+                // Update info
+                document.getElementById('infoNama').textContent = profil.nama_desa || '-';
+                document.getElementById('infoKecamatan').textContent = profil.kecamatan || '-';
+                document.getElementById('infoKabupaten').textContent = profil.kabupaten || '-';
+                document.getElementById('infoProvinsi').textContent = profil.provinsi || '-';
+                document.getElementById('infoLuas').textContent = profil.luas_wilayah || '-';
+                document.getElementById('infoJumlahPenduduk').textContent = profil.jumlah_penduduk ? profil.jumlah_penduduk.toLocaleString('id-ID') : '-';
+                document.getElementById('infoKepalaDesa').textContent = profil.kepala_desa || '-';
+                document.getElementById('infoSekretaris').textContent = profil.sekretaris_desa || '-';
+                document.getElementById('infoKontak').textContent = profil.kontak_desa || '-';
+                document.getElementById('infoEmail').textContent = profil.email_desa || '-';
+                
+                // Update potensi
+                if (profil.potensi_wisata) {
+                    const wisata = profil.potensi_wisata.split(', ').map(w => `• ${w}`).join('<br>');
+                    document.getElementById('potensiWisataAll').innerHTML = wisata;
+                }
+                
+                if (profil.potensi_umkm) {
+                    const umkm = profil.potensi_umkm.split(', ').map(u => `• ${u}`).join('<br>');
+                    document.getElementById('potensiUMKMAll').innerHTML = umkm;
+                }
+                
+                console.log('✅ Profil desa berhasil dimuat');
+                
+            } catch (error) {
+                console.error('❌ Error loading profil:', error);
+                // Show fallback content instead of blocking
+                document.getElementById('namaDesa').textContent = 'Desa Makmur Digital';
+                console.warn('Menggunakan data default karena API tidak tersedia');
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', loadProfilDesa);
+    </script>
+</body>
+</html>

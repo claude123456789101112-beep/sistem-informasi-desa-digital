@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Desa Makmur</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1a5f23 0%, #2e7d32 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .login-box {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .logo {
+            text-align: center;
+            font-size: 48px;
+            margin-bottom: 10px;
+            color: #2e7d32;
+        }
+        
+        .title {
+            text-align: center;
+            color: #2e7d32;
+            font-size: 24px;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+        
+        .message {
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            text-align: center;
+            display: none;
+        }
+        
+        .error {
+            background: #ffebee;
+            color: #c62828;
+            border-left: 4px solid #c62828;
+        }
+        
+        .success {
+            background: #e8f5e9;
+            color: #2e7d32;
+            border-left: 4px solid #4CAF50;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        input:focus {
+            border-color: #2e7d32;
+            outline: none;
+        }
+        
+        .show-password {
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .show-password input {
+            width: auto;
+            margin: 0;
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: #2e7d32;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+        
+        .login-btn:hover {
+            background: #1a5f23;
+        }
+        
+        .login-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .links {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .back-link {
+            color: #2e7d32;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #777;
+            font-size: 12px;
+        }
+        
+        .spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s linear infinite;
+            margin-right: 8px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <div class="logo" style="padding: 15px 0;"><img src="/assets/logo.png" alt="Logo" style="height: 140px;"></div>
+        <h1 class="title">Digital Desa Makmur</h1>
+        <p class="subtitle">Sistem Administrasi Desa Terpadu</p>
+        
+        <!-- Status Message -->
+        <div id="message" class="message"></div>
+        
+        <!-- Form Login -->
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input 
+                    type="text" 
+                    id="username" 
+                    placeholder="Masukkan username Anda"
+                    required
+                    value="kepala"
+                >
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input 
+                    type="password" 
+                    id="password" 
+                    placeholder="Masukkan password Anda"
+                    required
+                    value="password123"
+                >
+                <div class="show-password">
+                    <input type="checkbox" id="showPassword">
+                    <label for="showPassword" style="cursor: pointer;">Tampilkan Password</label>
+                </div>
+            </div>
+            
+            <button type="submit" class="login-btn" id="loginButton">
+                <span id="buttonText">MASUK KE SISTEM</span>
+            </button>
+        </form>
+        
+        <!-- Demo Info -->
+        <div style="background: #e8f5e9; padding: 15px; border-radius: 6px; margin-top: 25px; font-size: 14px;">
+            <strong>Demo Account:</strong><br>
+            Username: <strong>kepala</strong> / Password: <strong>password123</strong>
+        </div>
+        
+        <!-- Links -->
+        <div class="links">
+            <a href="index.html" class="back-link">← Kembali ke Beranda</a>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            © 2026 Digital Desa Makmur - Sistem Administrasi Desa
+        </div>
+    </div>
+
+    <script src="/js/api-config.js"></script>
+    <script>
+        // DOM Elements
+        const loginForm = document.getElementById('loginForm');
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+        const showPasswordCheckbox = document.getElementById('showPassword');
+        const messageDiv = document.getElementById('message');
+        const loginButton = document.getElementById('loginButton');
+        const buttonText = document.getElementById('buttonText');
+        
+        // Set form values
+        usernameInput.value = "kepala";
+        passwordInput.value = "password123";
+        
+        // Toggle Show Password
+        showPasswordCheckbox.addEventListener('change', function() {
+            passwordInput.type = this.checked ? 'text' : 'password';
+        });
+        
+        // Show message
+        function showMessage(text, type) {
+            messageDiv.textContent = text;
+            messageDiv.className = `message ${type}`;
+            messageDiv.style.display = 'block';
+        }
+        
+        // Hide message
+        function hideMessage() {
+            messageDiv.style.display = 'none';
+        }
+        
+        // Handle Login
+        loginForm.addEventListener('submit', async function(event) {
+            event.preventDefault();
+            
+            const username = usernameInput.value.trim();
+            const password = passwordInput.value;
+            
+            // Validasi
+            if (!username || !password) {
+                showMessage('Harap isi username dan password', 'error');
+                return;
+            }
+            
+            // Show loading
+            buttonText.innerHTML = '<span class="spinner"></span>Memproses...';
+            loginButton.disabled = true;
+            
+            try {
+                // Send login request (use central API_URL)
+                const response = await fetch(`${API_URL || window.API_URL || '/api'}/auth/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    credentials: 'include',  // PENTING: Preserve cookies untuk session
+                    body: JSON.stringify({
+                        username: username,
+                        password: password
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    // Login success
+                    showMessage('✓ Login berhasil! Mengalihkan...', 'success');
+                    
+                    // Redirect berdasarkan role
+                    setTimeout(() => {
+                        const redirectUrl = data.redirectUrl || '/';
+                        window.location.href = redirectUrl;
+                    }, 1000);
+                    
+                } else {
+                    // Login failed
+                    showMessage(data.error || 'Login gagal', 'error');
+                    buttonText.textContent = 'MASUK KE SISTEM';
+                    loginButton.disabled = false;
+                    passwordInput.value = '';
+                }
+                
+            } catch (error) {
+                console.error('Login error:', error);
+                showMessage('Error: Terjadi kesalahan koneksi', 'error');
+                buttonText.textContent = 'MASUK KE SISTEM';
+                loginButton.disabled = false;
+            }
+        });
+        
+        // Auto-focus password field
+        passwordInput.focus();
+        passwordInput.select();
+    </script>
+</body>
+</html>

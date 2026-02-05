@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Warga - Desa Makmur</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        
+        body {
+            background: #f5f7fa;
+            min-height: 100vh;
+        }
+        
+        .navbar {
+            background: #2e7d32;
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        
+        .nav-links a:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        
+        .container {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .btn {
+            padding: 0.75rem 1.5rem;
+            background: #2e7d32;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn:hover {
+            background: #1b5e20;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+        }
+        
+        table {
+            width: 100%;
+            background: white;
+            border-collapse: collapse;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        th {
+            background: #f8f9fa;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+        
+        .search-box {
+            margin-bottom: 1.5rem;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .container {
+                padding: 1rem;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <img src="/assets/logo.png" alt="Logo">
+            <h2>Data Warga</h2>
+        </div>
+        <div class="nav-links">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/surat">Surat</a>
+            <a href="/profil">Profil Desa</a>
+            <a href="#" id="logoutBtn">Logout</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="page-header">
+            <h1>Manajemen Data Warga</h1>
+            <button class="btn" onclick="showAddForm()">+ Tambah Warga</button>
+        </div>
+
+        <!-- Search -->
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Cari berdasarkan nama atau NIK..." onkeyup="searchWarga()">
+        </div>
+
+        <!-- Table -->
+        <div class="table-responsive">
+            <table id="wargaTable">
+                <thead>
+                    <tr>
+                        <th>NIK</th>
+                        <th>Nama</th>
+                        <th>Jenis Kelamin</th>
+                        <th>Tempat/Tgl Lahir</th>
+                        <th>Alamat</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Data akan diisi oleh JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Add/Edit Modal -->
+    <div class="modal" id="wargaModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Tambah Data Warga</h2>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            
+            <form id="wargaForm">
+                <input type="hidden" id="wargaId">
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nik">NIK *</label>
+                        <input type="text" id="nik" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="nama">Nama Lengkap *</label>
+                        <input type="text" id="nama" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="jenis_kelamin">Jenis Kelamin *</label>
+                        <select id="jenis_kelamin" required>
+                            <option value="">Pilih</option>
+                            <option value="L">Laki-laki</option>
+                            <option value="P">Perempuan</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="tempat_lahir">Tempat Lahir</label>
+                        <input type="text" id="tempat_lahir">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="tanggal_lahir">Tanggal Lahir</label>
+                        <input type="date" id="tanggal_lahir">
+                    </div>
+                    <div class="form-group">
+                        <label for="agama">Agama</label>
+                        <input type="text" id="agama">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="alamat">Alamat *</label>
+                    <input type="text" id="alamat" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="rt">RT</label>
+                        <input type="text" id="rt">
+                    </div>
+                    <div class="form-group">
+                        <label for="rw">RW</label>
+                        <input type="text" id="rw">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="pekerjaan">Pekerjaan</label>
+                        <input type="text" id="pekerjaan">
+                    </div>
+                    <div class="form-group">
+                        <label for="status_perkawinan">Status Perkawinan</label>
+                        <input type="text" id="status_perkawinan">
+                    </div>
+                </div>
+                
+                <div style="margin-top: 1.5rem; display: flex; gap: 1rem;">
+                    <button type="submit" class="btn">Simpan</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Batal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let wargaData = [];
+        
+        // Check authentication
+        async function checkAuth() {
+            try {
+                const response = await fetch('/api/me');
+                const data = await response.json();
+                
+                if (!data.success) {
+                    window.location.href = '/login';
+                    return;
+                }
+                
+                loadWargaData();
+            } catch (error) {
+                window.location.href = '/login';
+            }
+        }
+        
+        // Load warga data
+        async function loadWargaData() {
+            try {
+                const response = await fetch('/api/warga');
+                wargaData = await response.json();
+                renderWargaTable(wargaData);
+            } catch (error) {
+                console.error('Error loading warga:', error);
+            }
+        }
+        
+        // Render table
+        function renderWargaTable(data) {
+            const tbody = document.querySelector('#wargaTable tbody');
+            tbody.innerHTML = data.map(w => `
+                <tr>
+                    <td>${w.nik}</td>
+                    <td>${w.nama}</td>
+                    <td>${w.jenis_kelamin}</td>
+                    <td>${w.tempat_lahir || '-'}, ${w.tanggal_lahir ? new Date(w.tanggal_lahir).toLocaleDateString('id-ID') : '-'}</td>
+                    <td>${w.alamat}</td>
+                    <td>
+                        <button onclick="editWarga(${w.id})" style="padding: 0.25rem 0.5rem; background: #2196f3; color: white; border: none; border-radius: 3px; margin-right: 0.25rem;">Edit</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+        
+        // Search function
+        function searchWarga() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = wargaData.filter(w => 
+                w.nama.toLowerCase().includes(searchTerm) || 
+                w.nik.toLowerCase().includes(searchTerm)
+            );
+            renderWargaTable(filtered);
+        }
+        
+        // Show add form
+        function showAddForm() {
+            document.getElementById('modalTitle').textContent = 'Tambah Data Warga';
+            document.getElementById('wargaForm').reset();
+            document.getElementById('wargaId').value = '';
+            document.getElementById('wargaModal').style.display = 'flex';
+        }
+        
+        // Edit warga
+        function editWarga(id) {
+            const warga = wargaData.find(w => w.id == id);
+            if (!warga) return;
+            
+            document.getElementById('modalTitle').textContent = 'Edit Data Warga';
+            document.getElementById('wargaId').value = warga.id;
+            document.getElementById('nik').value = warga.nik;
+            document.getElementById('nama').value = warga.nama;
+            document.getElementById('jenis_kelamin').value = warga.jenis_kelamin;
+            document.getElementById('tempat_lahir').value = warga.tempat_lahir || '';
+            document.getElementById('tanggal_lahir').value = warga.tanggal_lahir || '';
+            document.getElementById('agama').value = warga.agama || '';
+            document.getElementById('alamat').value = warga.alamat;
+            document.getElementById('rt').value = warga.rt || '';
+            document.getElementById('rw').value = warga.rw || '';
+            document.getElementById('pekerjaan').value = warga.pekerjaan || '';
+            document.getElementById('status_perkawinan').value = warga.status_perkawinan || '';
+            
+            document.getElementById('wargaModal').style.display = 'flex';
+        }
+        
+        // Close modal
+        function closeModal() {
+            document.getElementById('wargaModal').style.display = 'none';
+        }
+        
+        // Form submit
+        document.getElementById('wargaForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                nik: document.getElementById('nik').value,
+                nama: document.getElementById('nama').value,
+                jenis_kelamin: document.getElementById('jenis_kelamin').value,
+                tempat_lahir: document.getElementById('tempat_lahir').value,
+                tanggal_lahir: document.getElementById('tanggal_lahir').value,
+                agama: document.getElementById('agama').value,
+                alamat: document.getElementById('alamat').value,
+                rt: document.getElementById('rt').value,
+                rw: document.getElementById('rw').value,
+                pekerjaan: document.getElementById('pekerjaan').value,
+                status_perkawinan: document.getElementById('status_perkawinan').value
+            };
+            
+            const wargaId = document.getElementById('wargaId').value;
+            
+            try {
+                let response;
+                if (wargaId) {
+                    // Edit existing
+                    response = await fetch(`/api/warga/${wargaId}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(formData)
+                    });
+                } else {
+                    // Add new
+                    response = await fetch('/api/warga', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(formData)
+                    });
+                }
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    closeModal();
+                    loadWargaData();
+                    alert(wargaId ? 'Data berhasil diperbarui' : 'Data berhasil ditambahkan');
+                }
+            } catch (error) {
+                console.error('Error saving warga:', error);
+                alert('Terjadi kesalahan');
+            }
+        });
+        
+        // Logout
+        document.getElementById('logoutBtn').addEventListener('click', async function(e) {
+            e.preventDefault();
+            await fetch('/api/logout', { method: 'POST' });
+            window.location.href = '/login';
+        });
+        
+        // Check auth on load
+        checkAuth();
+    </script>
+</body>
+</html>

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desa Makmur - Beranda</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #f0f9f0; }
+        .header { 
+            background: linear-gradient(135deg, #1a5f23 0%, #2e7d32 100%);
+            color: white; padding: 40px 20px; text-align: center; 
+        }
+        .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+        .btn {
+            display: inline-block; padding: 15px 30px; margin: 10px;
+            background: #2e7d32; color: white; border-radius: 8px;
+            text-decoration: none; font-weight: bold; transition: all 0.3s;
+        }
+        .btn:hover { background: #1a5f23; transform: translateY(-3px); }
+        .features { 
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px; margin: 50px 0; 
+        }
+        .feature-card {
+            background: white; padding: 30px; border-radius: 10px;
+            text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .footer { 
+            background: linear-gradient(135deg, #f0f9f0 0%, #e8f5e9 100%);
+            text-align: center; 
+            padding: 0; 
+            color: #666; 
+            margin-top: 50px;
+            border-top: 3px solid #2e7d32;
+        }
+        .footer a { color: #2e7d32; font-weight: 500; }
+        .footer a:hover { text-decoration: underline; }
+        
+        /* Profil Desa Styles */
+        .profil-section {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 10px;
+            margin: 40px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .profil-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #2e7d32;
+        }
+        .profil-header h2 {
+            color: #2e7d32;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        .profil-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        .profil-card {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #2e7d32;
+        }
+        .profil-card strong {
+            color: #2e7d32;
+            display: block;
+            margin-bottom: 8px;
+        }
+        .potensi-box {
+            background: #e8f5e9;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .potensi-box h3 {
+            color: #2e7d32;
+            margin-bottom: 15px;
+        }
+        .loading {
+            text-align: center;
+            color: #2e7d32;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="/assets/logo.png" alt="Logo" style="height: 150px; margin-bottom: 20px; display: block; margin-left: auto; margin-right: auto;">
+        <h1>Desa Makmur</h1>
+        <p style="font-size: 18px;">Sistem Layanan Desa Digital</p>
+    </div>
+    
+    <div class="container">
+        <div style="text-align: center;">
+            <h2 style="color: #2e7d32;">Layanan Desa Digital</h2>
+            <p style="font-size: 18px; color: #666; max-width: 800px; margin: 0 auto 30px;">
+                Akses layanan administrasi desa secara online. Mudah, cepat, dan gratis.
+            </p>
+            
+            <div style="margin: 40px 0;">
+                <a href="/ajukan-surat" class="btn">📄 Ajukan Surat Online</a>
+                <a href="/ajukan-surat" class="btn">🔍 Lacak Surat</a>
+                <a href="/login" class="btn" style="background: #2196F3;">🎯 Login Sebagai Admin</a>
+            </div>
+        </div>
+        
+        <div class="features">
+            <div class="feature-card">
+                <div style="font-size: 48px; color: #2e7d32;">📋</div>
+                <h3>Tanpa Login</h3>
+                <p>Ajukan surat langsung tanpa perlu registrasi atau login</p>
+            </div>
+            <div class="feature-card">
+                <div style="font-size: 48px; color: #2e7d32;">⚡</div>
+                <h3>Cepat & Mudah</h3>
+                <p>Isi form online, dapatkan nomor tracking, lacak kapan saja</p>
+            </div>
+            <div class="feature-card">
+                <div style="font-size: 48px; color: #2e7d32;">💰</div>
+                <h3>Gratis</h3>
+                <p>Tidak ada biaya administrasi untuk pengajuan surat</p>
+            </div>
+        </div>
+    
+    <!-- PROFIL DESA SECTION -->
+    <div class="profil-section" id="profilDesa">
+        <div class="profil-header">
+            <h2>🏘️ Profil Desa Makmur</h2>
+        </div>
+        
+        <div class="profil-grid">
+            <div class="profil-card">
+                <strong>Nama Desa</strong>
+                <span id="profil-nama">Desa Makmur Digital</span>
+            </div>
+            <div class="profil-card">
+                <strong>Kecamatan</strong>
+                <span id="profil-kecamatan">Kecamatan Sejahtera</span>
+            </div>
+            <div class="profil-card">
+                <strong>Kabupaten</strong>
+                <span id="profil-kabupaten">Kabupaten Palangka Raya</span>
+            </div>
+            <div class="profil-card">
+                <strong>Provinsi</strong>
+                <span id="profil-provinsi">Kalimantan Tengah</span>
+            </div>
+            <div class="profil-card">
+                <strong>Luas Wilayah</strong>
+                <span id="profil-luas">250 hektar</span>
+            </div>
+            <div class="profil-card">
+                <strong>Jumlah Penduduk</strong>
+                <span id="profil-penduduk">4,250 jiwa</span>
+            </div>
+            <div class="profil-card">
+                <strong>Kepala Desa</strong>
+                <span id="profil-kepala">Bapak Agus Santoso</span>
+            </div>
+            <div class="profil-card">
+                <strong>Sekretaris Desa</strong>
+                <span id="profil-sekretaris">Ibu Siti Rahayu</span>
+            </div>
+        </div>
+        
+        <div class="potensi-box">
+            <h3>🌴 Potensi Wisata</h3>
+            <p id="profil-wisata">
+                • Air Terjun Alam<br>
+                • Perkebunan Organik<br>
+                • Homestay Tradisional<br>
+                • Taman Bunga Langka
+            </p>
+        </div>
+        
+        <div class="potensi-box">
+            <h3>🏭 Potensi UMKM</h3>
+            <p id="profil-umkm">
+                • Kerajinan Bambu<br>
+                • Produk Madu Organik<br>
+                • Makanan Tradisional<br>
+                • Anyaman Rotan
+            </p>
+        </div>
+        
+        <div style="background: #f5f5f5; padding: 20px; border-radius: 8px; margin-top: 20px;">
+            <strong style="color: #2e7d32;">📞 Kontak</strong><br>
+            <span id="profil-kontak">Telepon: (0536) 123456</span> | 
+            <span id="profil-email">Email: info@desamakmur.id</span>
+        </div>
+    </div>
+    
+    </div>
+    
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div style="max-width: 1200px; margin: 0 auto; padding: 40px 20px; border-top: 2px solid #2e7d32;">
+            <div style="text-align: center; margin-bottom: 30px;">
+                <h3 style="color: #2e7d32; font-size: 24px; margin-bottom: 10px;">© 2026 Desa Makmur - Layanan Desa Digital</h3>
+                <p style="color: #666; font-size: 14px; margin: 10px 0;">
+                    <strong>📞 Telepon:</strong> (021) 123456 | <strong>📧 Email:</strong> info@desamakmur.id
+                </p>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; text-align: center; margin-bottom: 30px;">
+                <div>
+                    <h4 style="color: #2e7d32; margin-bottom: 10px;">📋 Layanan</h4>
+                    <ul style="list-style: none; font-size: 14px; color: #666;">
+                        <li><a href="#ajukan" style="color: #2e7d32; text-decoration: none;">Ajukan Surat</a></li>
+                        <li><a href="#lacak" style="color: #2e7d32; text-decoration: none;">Lacak Surat</a></li>
+                        <li><a href="#profil" style="color: #2e7d32; text-decoration: none;">Profil Desa</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 style="color: #2e7d32; margin-bottom: 10px;">🏢 Kantor Desa</h4>
+                    <p style="font-size: 14px; color: #666;">
+                        Jl. Desa Makmur No. 1<br>
+                        Kec. Makmur, Kab. Makmur Jaya
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 style="color: #2e7d32; margin-bottom: 10px;">⏰ Jam Operasional</h4>
+                    <p style="font-size: 14px; color: #666;">
+                        Senin - Jumat<br>
+                        08:00 - 16:00 WIB
+                    </p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; border-top: 1px solid #ddd; padding-top: 20px;">
+                <p style="font-size: 13px; color: #999;">
+                    Sistem Informasi Desa Digital | Hak Cipta © 2026 Desa Makmur<br>
+                    Dikembangkan untuk meningkatkan pelayanan administrasi desa
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Load profil desa on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProfilDesa();
+        });
+
+        function loadProfilDesa() {
+            fetch('/api/dashboard/profil-desa')
+                .then(response => {
+                    if (!response.ok) {
+                        console.log('Profil desa API returned', response.status);
+                        return null;
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    if (data) {
+                        // Populate profil fields with data from server
+                        document.getElementById('profil-nama').textContent = data.nama_desa || 'Desa Makmur Digital';
+                        document.getElementById('profil-kecamatan').textContent = data.kecamatan || 'Kecamatan Sejahtera';
+                        document.getElementById('profil-kabupaten').textContent = data.kabupaten || 'Kabupaten Palangka Raya';
+                        document.getElementById('profil-provinsi').textContent = data.provinsi || 'Kalimantan Tengah';
+                        document.getElementById('profil-luas').textContent = (data.luas_wilayah || '250') + ' hektar';
+                        document.getElementById('profil-penduduk').textContent = (data.jumlah_penduduk || '4,250') + ' jiwa';
+                        document.getElementById('profil-kepala').textContent = data.kepala_desa || 'Bapak Agus Santoso';
+                        document.getElementById('profil-sekretaris').textContent = data.sekretaris_desa || 'Ibu Siti Rahayu';
+                        
+                        if (data.potensi_wisata) {
+                            document.getElementById('profil-wisata').innerHTML = data.potensi_wisata
+                                .split(/[\n,;]/)
+                                .map(item => item.trim())
+                                .filter(item => item)
+                                .map(item => '• ' + item)
+                                .join('<br>');
+                        }
+                        
+                        if (data.potensi_umkm) {
+                            document.getElementById('profil-umkm').innerHTML = data.potensi_umkm
+                                .split(/[\n,;]/)
+                                .map(item => item.trim())
+                                .filter(item => item)
+                                .map(item => '• ' + item)
+                                .join('<br>');
+                        }
+                        
+                        if (data.telepon) {
+                            document.getElementById('profil-kontak').textContent = 'Telepon: ' + data.telepon;
+                        }
+                        if (data.email) {
+                            document.getElementById('profil-email').textContent = 'Email: ' + data.email;
+                        }
+                    }
+                })
+                .catch(error => {
+                    console.log('No profil data available - using defaults:', error.message);
+                });
+        }
+    </script>
+</body>
+</html>

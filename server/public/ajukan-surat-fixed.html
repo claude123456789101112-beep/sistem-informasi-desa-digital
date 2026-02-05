@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajukan Surat - Sistem Informasi Desa Digital</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+        
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        .tab-btn {
+            flex: 1;
+            padding: 1rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            color: #666;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .tab-btn.active {
+            color: #2e7d32;
+            background: white;
+            border-bottom-color: #2e7d32;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 2rem;
+            animation: fadeIn 0.3s;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .required {
+            color: #e53935;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #2e7d32;
+            box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.1);
+        }
+        
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            width: 100%;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(46, 125, 50, 0.3);
+        }
+        
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .alert {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+        
+        .alert.show {
+            display: block;
+            animation: slideDown 0.3s;
+        }
+        
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .tracking-card {
+            background: linear-gradient(135deg, #fff8e1 0%, #fff3cd 100%);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 1rem;
+        }
+        
+        .tracking-number {
+            font-family: 'Courier New', monospace;
+            font-size: 32px;
+            font-weight: bold;
+            color: #2e7d32;
+            letter-spacing: 3px;
+            margin: 1rem 0;
+            padding: 1rem;
+            background: white;
+            border-radius: 8px;
+            border: 2px dashed #2e7d32;
+        }
+        
+        .info-box {
+            background: #e3f2fd;
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid #2196f3;
+            margin-bottom: 1.5rem;
+            font-size: 14px;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+        }
+        
+        .loading::after {
+            content: '...';
+            animation: dots 1.5s steps(4, end) infinite;
+        }
+        
+        @keyframes dots {
+            0%, 20% { content: '.'; }
+            40% { content: '..'; }
+            60%, 100% { content: '...'; }
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 0;
+            }
+            
+            .container {
+                border-radius: 0;
+                min-height: 100vh;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏘️ Sistem Informasi Desa Digital</h1>
+            <p>Pengajuan Surat Menyurat Online</p>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('ajukan')">📝 Ajukan Surat</button>
+            <button class="tab-btn" onclick="showTab('tracking')">🔍 Lacak Status</button>
+        </div>
+        
+        <!-- Tab: Ajukan Surat -->
+        <div id="ajukan" class="tab-content active">
+            <div class="alert" id="alert"></div>
+            
+            <div class="info-box">
+                <strong>ℹ️ Informasi:</strong> Pastikan data yang Anda masukkan benar dan lengkap. Nomor tracking akan diberikan setelah pengajuan berhasil.
+            </div>
+            
+            <form id="suratForm">
+                <div class="form-group">
+                    <label for="jenis_surat_id">Jenis Surat <span class="required">*</span></label>
+                    <select id="jenis_surat_id" required>
+                        <option value="">-- Pilih Jenis Surat --</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="nama_pemohon">Nama Lengkap <span class="required">*</span></label>
+                    <input type="text" id="nama_pemohon" placeholder="Nama lengkap sesuai KTP" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email_pemohon">Email <span class="required">*</span></label>
+                    <input type="email" id="email_pemohon" placeholder="email@example.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="telepon_pemohon">Nomor Telepon <span class="required">*</span></label>
+                    <input type="tel" id="telepon_pemohon" placeholder="08xxxxxxxxxx" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="keperluan">Keperluan <span class="required">*</span></label>
+                    <textarea id="keperluan" placeholder="Jelaskan keperluan pengajuan surat..." required></textarea>
+                </div>
+                
+                <button type="submit" class="btn" id="submitBtn">
+                    ✉️ Kirim Pengajuan
+                </button>
+            </form>
+            
+            <div id="successMessage" style="display: none; margin-top: 1.5rem;">
+                <div class="tracking-card">
+                    <h3 style="color: #2e7d32; margin-bottom: 1rem;">✅ Pengajuan Berhasil!</h3>
+                    <p>Nomor Tracking Anda:</p>
+                    <div class="tracking-number" id="trackingNumber">-</div>
+                    <p style="font-size: 14px; color: #666; margin-top: 1rem;">
+                        Simpan nomor ini untuk melacak status pengajuan Anda
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Tab: Lacak Surat -->
+        <div id="tracking" class="tab-content">
+            <div class="info-box">
+                <strong>📌 Cara Melacak:</strong> Masukkan nomor tracking yang Anda terima saat mengajukan surat.
+            </div>
+            
+            <div class="form-group">
+                <label for="trackingInput">Nomor Tracking</label>
+                <input type="text" id="trackingInput" placeholder="Contoh: 123 atau #123">
+            </div>
+            
+            <button class="btn" onclick="lacakSurat()">🔍 Lacak Surat</button>
+            
+            <div id="trackingResult" style="margin-top: 1.5rem;"></div>
+        </div>
+    </div>
+    
+    <script>
+        // Configuration
+        const API_URL = '/api';  // Sesuaikan dengan URL backend Anda
+        
+        // Tab switching
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+        
+        // Show alert
+        function showAlert(message, type) {
+            const alert = document.getElementById('alert');
+            alert.textContent = message;
+            alert.className = `alert alert-${type} show`;
+            
+            setTimeout(() => {
+                alert.classList.remove('show');
+            }, 5000);
+        }
+        
+        // Load jenis surat
+        async function loadJenisSurat() {
+            try {
+                const response = await fetch(`${API_URL}/surat/jenis`);
+                
+                if (!response.ok) {
+                    throw new Error('Gagal memuat jenis surat');
+                }
+                
+                const jenisList = await response.json();
+                const select = document.getElementById('jenis_surat_id');
+                
+                jenisList.forEach(jenis => {
+                    const option = document.createElement('option');
+                    option.value = jenis.id;
+                    option.textContent = jenis.nama_surat;
+                    if (jenis.deskripsi) {
+                        option.title = jenis.deskripsi;
+                    }
+                    select.appendChild(option);
+                });
+            } catch (error) {
+                console.error('Error loading jenis surat:', error);
+                showAlert('Gagal memuat jenis surat. Silakan refresh halaman.', 'danger');
+            }
+        }
+        
+        // Handle form submission
+        document.getElementById('suratForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = '⏳ Mengirim...';
+            submitBtn.disabled = true;
+            
+            const formData = {
+                jenis_surat_id: document.getElementById('jenis_surat_id').value,
+                nama_pemohon: document.getElementById('nama_pemohon').value,
+                email_pemohon: document.getElementById('email_pemohon').value,
+                telepon_pemohon: document.getElementById('telepon_pemohon').value,
+                keperluan: document.getElementById('keperluan').value
+            };
+            
+            try {
+                const response = await fetch(`${API_URL}/surat`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    document.getElementById('trackingNumber').textContent = '#' + data.id;
+                    document.getElementById('successMessage').style.display = 'block';
+                    document.getElementById('suratForm').reset();
+                    
+                    setTimeout(() => {
+                        document.getElementById('successMessage').scrollIntoView({ 
+                            behavior: 'smooth',
+                            block: 'center'
+                        });
+                    }, 100);
+                } else {
+                    showAlert(data.error || 'Pengajuan gagal. Silakan coba lagi.', 'danger');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showAlert('Terjadi kesalahan. Pastikan koneksi internet Anda stabil.', 'danger');
+            } finally {
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+        
+        // Lacak surat
+        async function lacakSurat() {
+            const trackingId = document.getElementById('trackingInput').value.trim().replace('#', '');
+            const resultDiv = document.getElementById('trackingResult');
+            
+            if (!trackingId) {
+                showAlert('Masukkan nomor tracking terlebih dahulu', 'danger');
+                return;
+            }
+            
+            resultDiv.innerHTML = '<div class="loading">Memuat data</div>';
+            
+            try {
+                const response = await fetch(`${API_URL}/surat/track/${trackingId}`);
+                
+                if (!response.ok) {
+                    throw new Error('Data tidak ditemukan');
+                }
+                
+                const data = await response.json();
+                
+                const statusMap = {
+                    'pending': { label: '⏳ Menunggu Verifikasi', color: '#ff9800' },
+                    'diproses': { label: '🔄 Sedang Diproses', color: '#2196f3' },
+                    'selesai': { label: '✅ Selesai', color: '#4caf50' },
+                    'ditolak': { label: '❌ Ditolak', color: '#f44336' }
+                };
+                
+                const status = statusMap[data.status] || { label: data.status, color: '#666' };
+                
+                resultDiv.innerHTML = `
+                    <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 12px;">
+                        <h3 style="color: #2e7d32; margin-bottom: 1rem;">📋 Detail Pengajuan</h3>
+                        
+                        <div style="background: white; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                            <strong>Nomor Tracking:</strong><br>
+                            <span style="font-family: monospace; font-size: 18px; color: #2e7d32;">#${data.id}</span>
+                        </div>
+                        
+                        <div style="background: white; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                            <strong>Nama Pemohon:</strong><br>${data.nama_pemohon}
+                        </div>
+                        
+                        <div style="background: white; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                            <strong>Jenis Surat:</strong><br>${data.nama_surat || '-'}
+                        </div>
+                        
+                        <div style="background: white; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                            <strong>Tanggal Pengajuan:</strong><br>
+                            ${new Date(data.created_at).toLocaleDateString('id-ID', {
+                                weekday: 'long',
+                                year: 'numeric',
+                                month: 'long',
+                                day: 'numeric'
+                            })}
+                        </div>
+                        
+                        <div style="background: ${status.color}22; padding: 1rem; border-radius: 8px; border: 2px solid ${status.color};">
+                            <strong>Status:</strong><br>
+                            <span style="color: ${status.color}; font-weight: bold; font-size: 18px;">
+                                ${status.label}
+                            </span>
+                        </div>
+                        
+                        ${data.catatan ? `
+                            <div style="background: #fff8e1; padding: 1rem; border-radius: 8px; margin-top: 1rem; border-left: 4px solid #ff9800;">
+                                <strong>📝 Catatan:</strong><br>${data.catatan}
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            } catch (error) {
+                console.error('Error:', error);
+                resultDiv.innerHTML = `
+                    <div class="alert alert-danger show">
+                        ⚠️ Nomor tracking tidak ditemukan atau terjadi kesalahan.
+                        <br><small>Pastikan nomor yang Anda masukkan benar.</small>
+                    </div>
+                `;
+            }
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadJenisSurat();
+        });
+    </script>
+</body>
+</html>

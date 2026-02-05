@@ -1,0 +1,22 @@
+/ajukan-surat    /ajukan-surat-fixed.html    200
+/ajukan-surat-public    /ajukan-surat-public.html    200
+/admin    /admin-dashboard.html    200
+/dashboard    /dashboard.html    200
+/lacak    /lacak-surat.html    200
+/profil    /profil.html    200
+/surat    /surat.html    200
+/warga    /warga-dashboard.html    200
+/login    /login.html    200
+/layanan    /layanan.html    200
+/kelola-pengajuan    /kelola-pengajuan.html    200
+/*    /index.html    200
+
+# NOTE:
+# If your backend (API) is hosted elsewhere, add a proxy rule like:
+# Quick proxy (temporary): replace the URL below with your ngrok or deployed backend.
+# Example: /api/*    https://abcd-1234.ngrok.io/:splat    200
+# Replace the placeholder URL with the actual backend URL and remove the leading '#'
+# when you're ready for Netlify to proxy API requests to your backend.
+# /api/*    https://PASTE_BACKEND_URL_HERE/:splat    200
+
+# Replace https://PASTE_BACKEND_URL_HERE with your actual backend URL.

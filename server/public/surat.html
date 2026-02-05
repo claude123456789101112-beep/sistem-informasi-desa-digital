@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surat-Menyurat - Desa Makmur</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        
+        body {
+            background: #f5f7fa;
+            min-height: 100vh;
+        }
+        
+        .navbar {
+            background: #2e7d32;
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        
+        .nav-links a:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        
+        .container {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .btn {
+            padding: 0.75rem 1.5rem;
+            background: #2e7d32;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn:hover {
+            background: #1b5e20;
+        }
+        
+        table {
+            width: 100%;
+            background: white;
+            border-collapse: collapse;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        th {
+            background: #f8f9fa;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .status {
+            padding: 0.25rem 0.5rem;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .status.pending { background: #fff3cd; color: #856404; }
+        .status.proses { background: #d1ecf1; color: #0c5460; }
+        .status.selesai { background: #d4edda; color: #155724; }
+        .status.ditolak { background: #f8d7da; color: #721c24; }
+        
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        .tab {
+            padding: 0.75rem 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .tab.active {
+            border-bottom: 3px solid #2e7d32;
+            font-weight: bold;
+            color: #2e7d32;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        textarea {
+            height: 100px;
+            resize: vertical;
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .container {
+                padding: 1rem;
+            }
+            
+            .tabs {
+                overflow-x: auto;
+                flex-wrap: nowrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <img src="/assets/logo.png" alt="Logo">
+            <h2>Surat-Menyurat</h2>
+        </div>
+        <div class="nav-links">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/warga">Data Warga</a>
+            <a href="/profil">Profil Desa</a>
+            <a href="#" id="logoutBtn">Logout</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="page-header">
+            <h1>Manajemen Surat</h1>
+            <button class="btn" onclick="showPengajuanForm()">+ Ajukan Surat</button>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab active" onclick="filterSurat('')">Semua</button>
+            <button class="tab" onclick="filterSurat('pending')">Pending</button>
+            <button class="tab" onclick="filterSurat('proses')">Diproses</button>
+            <button class="tab" onclick="filterSurat('selesai')">Selesai</button>
+            <button class="tab" onclick="filterSurat('ditolak')">Ditolak</button>
+        </div>
+
+        <!-- Table -->
+        <div class="table-responsive">
+            <table id="suratTable">
+                <thead>
+                    <tr>
+                        <th>Jenis Surat</th>
+                        <th>Pemohon</th>
+                        <th>NIK</th>
+                        <th>Tanggal</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Data akan diisi oleh JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Pengajuan Modal -->
+    <div class="modal" id="pengajuanModal">
+        <div class="modal-content">
+            <h2 style="margin-bottom: 1.5rem;">Ajukan Surat</h2>
+            
+            <form id="pengajuanForm">
+                <div class="form-group">
+                    <label for="jenis_surat">Jenis Surat *</label>
+                    <select id="jenis_surat" required>
+                        <option value="">Pilih Jenis Surat</option>
+                        <option value="Surat Keterangan Domisili">Surat Keterangan Domisili</option>
+                        <option value="Surat Keterangan Usaha">Surat Keterangan Usaha</option>
+                        <option value="Surat Pengantar Nikah">Surat Pengantar Nikah</option>
+                        <option value="Surat Keterangan Tidak Mampu">Surat Keterangan Tidak Mampu</option>
+                        <option value="Surat Keterangan Kelahiran">Surat Keterangan Kelahiran</option>
+                        <option value="Surat Keterangan Kematian">Surat Keterangan Kematian</option>
+                        <option value="Surat Pengantar SKCK">Surat Pengantar SKCK</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="nama_pemohon">Nama Pemohon *</label>
+                    <input type="text" id="nama_pemohon" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="nik_pemohon">NIK Pemohon</label>
+                    <input type="text" id="nik_pemohon">
+                </div>
+                
+                <div class="form-group">
+                    <label for="alamat_pemohon">Alamat Pemohon</label>
+                    <input type="text" id="alamat_pemohon">
+                </div>
+                
+                <div class="form-group">
+                    <label for="keperluan">Keperluan *</label>
+                    <textarea id="keperluan" required></textarea>
+                </div>
+                
+                <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                    <button type="submit" class="btn">Ajukan</button>
+                    <button type="button" class="btn" style="background: #6c757d;" onclick="closeModal('pengajuanModal')">Batal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Status Modal -->
+    <div class="modal" id="statusModal">
+        <div class="modal-content">
+            <h2 style="margin-bottom: 1.5rem;">Ubah Status Surat</h2>
+            
+            <form id="statusForm">
+                <input type="hidden" id="suratId">
+                
+                <div class="form-group">
+                    <label for="status">Status *</label>
+                    <select id="status" required>
+                        <option value="">Pilih Status</option>
+                        <option value="pending">Pending</option>
+                        <option value="proses">Diproses</option>
+                        <option value="selesai">Selesai</option>
+                        <option value="ditolak">Ditolak</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="catatan">Catatan</label>
+                    <textarea id="catatan"></textarea>
+                </div>
+                
+                <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                    <button type="submit" class="btn">Update</button>
+                    <button type="button" class="btn" style="background: #6c757d;" onclick="closeModal('statusModal')">Batal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let suratData = [];
+        let currentFilter = '';
+        
+        // Load surat data
+        async function loadSuratData() {
+            try {
+                const response = await fetch('/api/surat');
+                suratData = await response.json();
+                filterSurat(currentFilter);
+            } catch (error) {
+                console.error('Error loading surat:', error);
+            }
+        }
+        
+        // Filter surat by status
+        function filterSurat(status) {
+            currentFilter = status;
+            
+            // Update active tab
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Filter data
+            const filtered = status ? 
+                suratData.filter(s => s.status === status) : 
+                suratData;
+            
+            // Render table
+            const tbody = document.querySelector('#suratTable tbody');
+            tbody.innerHTML = filtered.map(s => `
+                <tr>
+                    <td>${s.jenis_surat}</td>
+                    <td>${s.nama_pemohon}</td>
+                    <td>${s.nik_pemohon || '-'}</td>
+                    <td>${new Date(s.tanggal_pengajuan).toLocaleDateString('id-ID')}</td>
+                    <td><span class="status ${s.status}">${s.status}</span></td>
+                    <td>
+                        ${getUserRole() === 'warga' ? '' : `
+                            <button onclick="ubahStatus(${s.id})" style="padding: 0.25rem 0.5rem; background: #2196f3; color: white; border: none; border-radius: 3px;">Status</button>
+                        `}
+                    </td>
+                </tr>
+            `).join('');
+        }
+        
+        // Get user role
+        function getUserRole() {
+            // This should come from session
+            return 'kepala_desa'; // Default for admin
+        }
+        
+        // Show pengajuan form
+        function showPengajuanForm() {
+            document.getElementById('pengajuanForm').reset();
+            document.getElementById('pengajuanModal').style.display = 'flex';
+        }
+        
+        // Show status form
+        function ubahStatus(id) {
+            const surat = suratData.find(s => s.id == id);
+            if (!surat) return;
+            
+            document.getElementById('suratId').value = surat.id;
+            document.getElementById('status').value = surat.status;
+            document.getElementById('catatan').value = surat.catatan || '';
+            document.getElementById('statusModal').style.display = 'flex';
+        }
+        
+        // Close modal
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+        
+        // Pengajuan form submit
+        document.getElementById('pengajuanForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                jenis_surat: document.getElementById('jenis_surat').value,
+                nama_pemohon: document.getElementById('nama_pemohon').value,
+                nik_pemohon: document.getElementById('nik_pemohon').value,
+                alamat_pemohon: document.getElementById('alamat_pemohon').value,
+                keperluan: document.getElementById('keperluan').value
+            };
+            
+            try {
+                const response = await fetch('/api/surat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    closeModal('pengajuanModal');
+                    loadSuratData();
+                    alert('Pengajuan surat berhasil dikirim');
+                }
+            } catch (error) {
+                console.error('Error submitting surat:', error);
+                alert('Terjadi kesalahan');
+            }
+        });
+        
+        // Status form submit
+        document.getElementById('statusForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                status: document.getElementById('status').value,
+                catatan: document.getElementById('catatan').value
+            };
+            
+            const suratId = document.getElementById('suratId').value;
+            
+            try {
+                const response = await fetch(`/api/surat/${suratId}/status`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    closeModal('statusModal');
+                    loadSuratData();
+                    alert('Status berhasil diupdate');
+                }
+            } catch (error) {
+                console.error('Error updating status:', error);
+                alert('Terjadi kesalahan');
+            }
+        });
+        
+        // Logout
+        document.getElementById('logoutBtn').addEventListener('click', async function(e) {
+            e.preventDefault();
+            await fetch('/api/logout', { method: 'POST' });
+            window.location.href = '/login';
+        });
+        
+        // Check auth and load data
+        async function checkAuth() {
+            try {
+                const response = await fetch('/api/me');
+                const data = await response.json();
+                
+                if (!data.success) {
+                    window.location.href = '/login';
+                    return;
+                }
+                
+                loadSuratData();
+            } catch (error) {
+                window.location.href = '/login';
+            }
+        }
+        
+        // Initialize
+        checkAuth();
+    </script>
+</body>
+</html>
