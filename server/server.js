@@ -81,10 +81,16 @@ app.get('/setup', async (req, res) => {
     }
 });
 
-// ========== MOUNT ROUTES ==========
+// ========== MOUNT ROUTES ========== 
 
 // Mount auth routes
 app.use('/api/auth', authRoutes);
+
+// Alias for legacy endpoint: /api/me -> forward to /api/auth/me
+app.all('/api/me', (req, res) => {
+    // Use 307 so the original method and body are preserved when redirecting
+    return res.redirect(307, '/api/auth/me');
+});
 
 // Mount surat routes
 app.use('/api/surat', suratRoutes);
@@ -98,7 +104,7 @@ app.use('/api/dashboard', dashboardRoutes);
 // Mount notification routes
 app.use('/api/notifications', notificationRoutes);
 
-// ========== PUBLIC API ROUTES ==========
+// ========== PUBLIC API ROUTES ========== 
 
 // Public - Get profil desa
 app.get('/api/profil', async (req, res) => {
