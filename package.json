@@ -1,0 +1,18 @@
+{
+  "name": "sistem-informasi-desa-digital",
+  "version": "1.0.0",
+  "description": "Sistem Informasi Desa Digital",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "nodemon server/server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "express-session": "^1.17.3",
+    "mysql2": "^3.9.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}
